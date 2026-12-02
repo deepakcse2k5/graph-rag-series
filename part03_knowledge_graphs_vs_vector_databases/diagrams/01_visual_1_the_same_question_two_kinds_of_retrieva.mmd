@@ -1,0 +1,18 @@
+flowchart LR
+  Q["Question:<br/>customers affected via<br/>Team Atlas components?"]
+  subgraph V["Vector store"]
+    direction TB
+    C1["Chunk text + vector<br/>PM-2041, IMP-2041, OWN-1 ..."]
+    S1["Retrieve by similarity<br/>top-k nearest chunks"]
+    C1 --> S1
+  end
+  subgraph K["Knowledge graph"]
+    direction TB
+    N1["Nodes and typed edges<br/>Team, Component, Incident, Customer"]
+    S2["Retrieve by traversal<br/>follow edges from a seed node"]
+    N1 --> S2
+  end
+  Q --> V
+  Q --> K
+  S1 --> R1["Returns: chunks that look like the question<br/>Recall 0.60 on Part 1's Q2"]
+  S2 --> R2["Returns: connected facts + source chunk ids<br/>Recall 1.00 on Part 1's Q2"]

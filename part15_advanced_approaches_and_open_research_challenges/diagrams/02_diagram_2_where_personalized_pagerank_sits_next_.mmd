@@ -1,0 +1,7 @@
+flowchart LR
+  Q["Question"] --> S["Link seed entities"]
+  S --> R["Personalized PageRank<br/>mass spreads from the seeds"]
+  R --> C["Score each chunk<br/>sum of mass on its entities"]
+  C --> K["Top k chunks"]
+  S --> H["Hop ranking<br/>score by distance from the seeds"]
+  H --> K

@@ -1,0 +1,10 @@
+flowchart TB
+  Q1{"Do answers need facts<br/>from several documents<br/>joined by relationships?"}
+  Q1 -->|"no"| Q2{"Do exact terms or<br/>identifiers matter?"}
+  Q2 -->|"no"| P["Plain RAG"]
+  Q2 -->|"yes"| H["Hybrid RAG<br/>keyword plus vector"]
+  Q1 -->|"yes"| Q3{"Are the relationships stated<br/>in structured data or clean text?"}
+  Q3 -->|"no"| H
+  Q3 -->|"yes"| Q4{"Can you afford evaluation,<br/>updates and access control<br/>for a graph?"}
+  Q4 -->|"no"| H
+  Q4 -->|"yes"| G["Graph RAG on a narrow domain<br/>measure against hybrid"]

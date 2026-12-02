@@ -1,0 +1,7 @@
+flowchart LR
+    T["Team Atlas"] -- "OWNS (OWN-1)" --> C["Edge Scheduler"]
+    I1["INC-2041"] -- "INVOLVED (PM-2041)" --> C
+    I2["INC-2070"] -- "INVOLVED (PM-2070)" --> C
+    I1 -- "AFFECTED (IMP-2041)" --> N["Northwind Logistics"]
+    I1 -- "AFFECTED (IMP-2041)" --> H["Helix Health"]
+    I2 -- "AFFECTED (IMP-2070)" --> N

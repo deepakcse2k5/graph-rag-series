@@ -1,0 +1,10 @@
+flowchart LR
+    Person -. MEMBER_OF .-> Team
+    Team -- OWNS --> Component
+    Incident -- INVOLVED --> Component
+    Incident -- CAUSED_BY --> Cause
+    Incident -- "AFFECTED {service_credits}" --> Customer
+    Release -- OF_PRODUCT --> Product
+    Product -. DEPENDS_ON .-> Component
+    classDef planned stroke-dasharray: 5 5
+    class Person planned

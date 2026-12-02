@@ -1,0 +1,10 @@
+flowchart TD
+    A["Collect real questions and build a test set with gold evidence"] --> B{"Do most answers sit in a single passage?"}
+    B -- Yes --> C["Plain or hybrid RAG: improve chunking, metadata, keyword plus vector"]
+    B -- No --> D{"Does the whole corpus fit comfortably in context at acceptable cost?"}
+    D -- Yes --> E["Try long-context stuffing and measure it"]
+    D -- No --> F{"Are the linking facts already in tables?"}
+    F -- Yes --> G["Join in SQL, or load a graph from the tables, then retrieve text"]
+    F -- No --> H{"Do multi-hop or global questions still fail after hybrid retrieval and query decomposition?"}
+    H -- No --> C
+    H -- Yes --> I["Graph RAG: build the smallest graph that fixes the measured failures"]

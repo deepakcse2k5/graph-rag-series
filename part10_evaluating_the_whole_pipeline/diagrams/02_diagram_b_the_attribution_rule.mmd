@@ -1,0 +1,10 @@
+flowchart TB
+  F["A failed question"] --> A{"Budget smaller<br/>than gold set?"}
+  A -->|"yes"| R1["Budget or test design"]
+  A -->|"no"| B{"Seed linked?"}
+  B -->|"no"| R2["Entity linking"]
+  B -->|"yes"| C{"Fact missing or split<br/>in the graph?"}
+  C -->|"yes"| R3["Graph quality: Parts 4 to 6"]
+  C -->|"no"| D{"Gold in candidate pool?"}
+  D -->|"no"| R4["Retrieval"]
+  D -->|"yes"| R5["Ranking and packing"]

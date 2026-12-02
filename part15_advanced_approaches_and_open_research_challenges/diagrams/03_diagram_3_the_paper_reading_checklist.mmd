@@ -1,0 +1,8 @@
+flowchart TD
+  A["New GraphRAG paper"] --> B{"Which question types?<br/>local, multi-hop, global"}
+  B --> C{"Baselines tuned?<br/>plain RAG, hybrid, same k and model"}
+  C --> D{"Who judged answers?<br/>LLM judge, human, exact match"}
+  D --> E{"Cost reported?<br/>index and query, tokens and calls"}
+  E --> F{"Data circular?<br/>questions built from the same graph"}
+  F --> G{"Code and data released?<br/>can you rerun it"}
+  G --> H["Write down what the paper supports<br/>and what it does not"]

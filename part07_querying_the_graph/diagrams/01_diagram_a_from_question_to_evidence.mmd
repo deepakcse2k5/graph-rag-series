@@ -1,0 +1,10 @@
+flowchart LR
+  Q["User question"] --> R["Router<br/>pick template and parameters"]
+  R -->|"matches"| T["Parameterised Cypher template"]
+  R -->|"no match"| G["Guarded generated query"]
+  G --> V["Validate<br/>read-only, schema, direction"]
+  T --> DB[("Graph database<br/>read-only connection")]
+  V -->|"pass"| DB
+  V -->|"fail"| X["Refuse or retry"]
+  DB --> Rows["Rows with source ids"]
+  Rows --> A["Answer with evidence"]

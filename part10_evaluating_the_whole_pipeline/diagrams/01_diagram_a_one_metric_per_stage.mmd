@@ -1,0 +1,9 @@
+flowchart LR
+  T["Test set<br/>question, gold evidence"] --> S1["Stage 1<br/>seed linking"]
+  S1 --> S2["Stage 2<br/>graph retrieval"]
+  S2 --> S3["Stage 3<br/>packing under budget"]
+  S3 --> S4["Stage 4<br/>generation and verifier"]
+  S1 --> M1["Metric: seed found"]
+  S2 --> M2["Metric: evidence reachable"]
+  S3 --> M3["Metric: answerable at k"]
+  S4 --> M4["Metric: grounded, correct, abstains"]

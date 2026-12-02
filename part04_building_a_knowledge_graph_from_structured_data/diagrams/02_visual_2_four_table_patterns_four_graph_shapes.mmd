@@ -1,0 +1,19 @@
+flowchart TB
+  subgraph TBL["Relational side"]
+    direction TB
+    A["component.team_id<br/>foreign key"]
+    B["incident.component_id<br/>foreign key"]
+    D["incident.root_cause<br/>free text"]
+    E["incident_impact<br/>join table with service_credits"]
+  end
+  subgraph GR["Graph side"]
+    direction TB
+    A2["Team -OWNS-> Component"]
+    B2["Incident -INVOLVED-> Component"]
+    D2["Incident -CAUSED_BY-> Cause node<br/>after normalising the text"]
+    E2["Incident -AFFECTED-> Customer<br/>service_credits on the edge"]
+  end
+  A --> A2
+  B --> B2
+  D --> D2
+  E --> E2

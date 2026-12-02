@@ -1,0 +1,11 @@
+flowchart TB
+  Q["User question"] --> L["Link entities<br/>exact match on node names"]
+  Q --> E["Embed question"]
+  L -->|seeds found| X["Expand n hops<br/>collect edges + source chunk ids"]
+  L -->|no seeds| N["Graph branch returns nothing"]
+  E --> T["Vector top-k chunks"]
+  X --> M["Merge: graph evidence chunks first,<br/>then vector chunks, de-duplicated"]
+  N --> M
+  T --> M
+  M --> P["Prompt: chunk text + triples + chunk ids"]
+  P --> A["Answer with citations"]

@@ -1,0 +1,10 @@
+flowchart LR
+  Q["Question"] --> L["Link seed entities"]
+  L --> X["Expand n hops<br/>capped"]
+  X --> S["Score evidence<br/>hop distance"]
+  Q --> D["Dense search"]
+  S --> M["Merge<br/>graph first, vector fills"]
+  D --> M
+  M --> P["Pack under budget<br/>facts then passages"]
+  P --> C["Context with citations"]
+  C --> LLM["Language model"]

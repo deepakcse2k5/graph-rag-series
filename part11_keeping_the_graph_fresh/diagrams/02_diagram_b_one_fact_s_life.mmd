@@ -1,0 +1,7 @@
+flowchart TB
+  A["Fact: Atlas OWNS Edge Scheduler"] --> B["Support set<br/>OWN-1 at t0, OWN-3 at t0"]
+  B -->|"OWN-1 edited"| C["Support set<br/>OWN-3 only"]
+  C --> D{"Another fact says<br/>Cirrus OWNS it?"}
+  D -->|"yes"| E["Conflict<br/>resolve or review"]
+  D -->|"no"| F["Fact stays, aging"]
+  C -->|"OWN-3 deleted"| G["Support empty<br/>fact removed"]

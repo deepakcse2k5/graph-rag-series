@@ -1,0 +1,10 @@
+flowchart TB
+  F["A fact stated in the text"] --> A{"Whole fact inside<br/>one chunk?"}
+  A -->|no| L1["Lost: cut by a chunk boundary"]
+  A -->|yes| B{"Extractor<br/>finds it?"}
+  B -->|no| L2["Lost: missed, e.g. reworded or an alias"]
+  B -->|yes| C{"Passes validation?"}
+  C -->|no| L3["Held back: ungrounded, wrong type<br/>or unparseable"]
+  C -->|yes| D{"Maps to the<br/>right canonical node?"}
+  D -->|no| L4["Wrong or split node"]
+  D -->|yes| G["Correct edge in the graph"]

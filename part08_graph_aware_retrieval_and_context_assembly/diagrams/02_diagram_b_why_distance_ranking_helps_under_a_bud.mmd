@@ -1,0 +1,5 @@
+flowchart TB
+  A["Seed: Team Atlas"] -->|"1 hop"| B["OWN-1<br/>Atlas owns Edge Scheduler"]
+  B -->|"2 hops"| C["PM-2041, PM-2070<br/>incidents on the component"]
+  C -->|"3 hops"| E["IMP-2041, IMP-2070<br/>customer impact"]
+  E --> G["Budget line: lower rank is cut first"]

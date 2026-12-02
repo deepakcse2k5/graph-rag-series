@@ -1,0 +1,9 @@
+flowchart LR
+  D["Source change<br/>add, edit, delete"] --> H["Change detection<br/>normalised content hash"]
+  H --> R["Retract the chunk's facts<br/>keep facts with other support"]
+  R --> X["Re-extract the new text"]
+  X --> V["Validate<br/>Part 5 checks"]
+  V --> C{"Conflict with<br/>another source?"}
+  C -->|"yes"| P["Policy: newest source wins<br/>or send to review"]
+  C -->|"no"| W["Write facts with<br/>provenance and timestamp"]
+  P --> W

@@ -1,0 +1,8 @@
+flowchart LR
+  C["Packed context<br/>facts and passages with ids"] --> P["Prompt<br/>answer contract"]
+  P --> M["Language model"]
+  M --> R["Structured answer<br/>status, claims, cites, missing"]
+  R --> V["Verifier<br/>shape, ids, anchors, absence"]
+  V -->|"pass"| O["Show answer with citations"]
+  V -->|"flag"| F["Retry, or show as partial"]
+  S["Sufficiency signal<br/>is the evidence all here?"] --> V

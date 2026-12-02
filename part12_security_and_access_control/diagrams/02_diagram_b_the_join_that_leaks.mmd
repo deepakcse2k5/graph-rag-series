@@ -1,0 +1,6 @@
+flowchart TB
+  Q["Q: customers affected via Team Cirrus"] --> O["Team Cirrus OWNS Config Sync Agent<br/>OWN-1, everyone"]
+  O --> N["INC-2063 INVOLVED Config Sync Agent<br/>PM-2063, engineers and support"]
+  N --> C["INC-2063 AFFECTED Contoso Retail<br/>IMP-2063, support and account managers"]
+  N -. "account manager cannot read PM-2063" .-> X["Path broken for this role"]
+  X --> Z["Do not return Contoso Retail<br/>do not say none"]

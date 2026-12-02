@@ -1,0 +1,7 @@
+flowchart LR
+  F["Facts with provenance<br/>Parts 5, 6 and 11"] --> C["Community detection<br/>on the entity graph"]
+  C --> S["One summary per community<br/>written by an LLM"]
+  S --> M["Map: each summary<br/>answers the question"]
+  M --> R["Reduce: combine<br/>partial answers"]
+  R --> A["Global answer"]
+  S -. "records the fact set<br/>it was built from" .-> D["Dependency hash"]

@@ -1,0 +1,14 @@
+flowchart LR
+    subgraph Indexing ["Indexing (offline)"]
+        A["Source documents"] --> B["Split into chunks"]
+        B --> C["Embed each chunk"]
+        C --> D[("Vector index")]
+    end
+    subgraph Query ["Query time"]
+        Q["User question"] --> E["Embed question"]
+        E --> F{"Top-k similarity search"}
+        D --> F
+        F --> G["k chunks"]
+        G --> H["Prompt: chunks + question"]
+        H --> I["LLM answer"]
+    end

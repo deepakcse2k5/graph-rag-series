@@ -1,0 +1,8 @@
+flowchart LR
+  A["Raw mentions<br/>41 surface strings"] --> B["Block by type<br/>never compare Team to Cause"]
+  B --> C["Match pairs<br/>normalise, alias table, similarity"]
+  C --> D["Cluster<br/>connected components"]
+  D --> E{"Cluster safe<br/>to merge?"}
+  E -->|"yes"| F["Merge into one node<br/>keep aliases and provenance"]
+  E -->|"no or unsure"| G["Review queue"]
+  G --> F

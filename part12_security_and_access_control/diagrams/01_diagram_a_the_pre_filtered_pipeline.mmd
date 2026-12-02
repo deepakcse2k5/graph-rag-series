@@ -1,0 +1,11 @@
+flowchart LR
+  U["Question + user identity"] --> R["Resolve roles<br/>from the identity system"]
+  R --> F["Visible facts<br/>any supporting chunk readable"]
+  R --> P["Readable chunks<br/>filter inside the search"]
+  F --> G["Graph retrieval<br/>on visible graph only"]
+  P --> D["Dense retrieval<br/>on readable chunks only"]
+  G --> M["Merge and pack"]
+  D --> M
+  M --> S{"Required relations<br/>readable for this role?"}
+  S -->|"yes"| A["Answer with citations<br/>to readable chunks"]
+  S -->|"no"| I["Status: insufficient<br/>no detail about what is hidden"]

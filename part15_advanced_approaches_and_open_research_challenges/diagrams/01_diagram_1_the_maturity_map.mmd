@@ -1,0 +1,18 @@
+flowchart LR
+  subgraph A["Closest to practice"]
+    L1["Lower-cost indexing<br/>LazyGraphRAG, LightRAG"]
+  end
+  subgraph B["Early, productised, self-reported evidence"]
+    T1["Temporal and event graphs<br/>Zep / Graphiti"]
+    M1["Graph memory for agents"]
+  end
+  subgraph C["Research stage"]
+    P1["PPR retrieval<br/>HippoRAG"]
+    G1["Agentic exploration<br/>Think-on-Graph"]
+    N1["GNN / embedding retrieval<br/>G-Retriever"]
+    S1["Schema induction<br/>AutoSchemaKG"]
+  end
+  subgraph D["Not assessed here"]
+    X1["Multimodal graphs"]
+  end
+  L1 --> T1 --> P1 --> X1

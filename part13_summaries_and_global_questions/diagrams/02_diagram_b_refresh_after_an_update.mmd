@@ -1,0 +1,8 @@
+flowchart TB
+  U["Graph update<br/>Part 11"] --> H{"Fact set of a community<br/>changed?"}
+  H -->|"no"| K["Keep summary"]
+  H -->|"yes"| G["Rewrite that summary"]
+  U --> Q{"New nodes or edges<br/>that bridge communities?"}
+  Q -->|"few"| P["Patch partition:<br/>attach new nodes to neighbours"]
+  Q -->|"many, or quality drops"| X["Re-detect communities<br/>and rewrite all summaries"]
+  P --> G

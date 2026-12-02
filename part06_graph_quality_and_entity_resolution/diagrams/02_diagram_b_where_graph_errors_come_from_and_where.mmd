@@ -1,0 +1,11 @@
+flowchart TB
+  S["Source text or tables"] --> X["Extraction"]
+  X --> R["Resolution"]
+  R --> G[("Graph")]
+  X -. "paraphrase, wrong relation" .-> E1["Error: split entity or bad edge"]
+  R -. "over-merge or under-merge" .-> E2["Error: merged or split nodes"]
+  S -. "fact never written" .-> E3["Error: missing link"]
+  G --> Q["Checks: schema, conflicts, completeness, sampled audit"]
+  E1 --> Q
+  E2 --> Q
+  E3 --> Q

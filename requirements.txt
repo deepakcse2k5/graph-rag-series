@@ -1,0 +1,10 @@
+# Parts 1-2 (runnable)
+networkx>=3.3
+numpy
+spacy>=3.7
+rank-bm25
+rdflib>=7.0
+# Used by excerpts in later Parts
+scipy        # Part 15 (networkx pagerank)
+kuzu==0.11.3 # Parts 4 and 7 demos (archived project)
+# anthropic  # Part 5 llm_extract sketch (optional, needs an API key)

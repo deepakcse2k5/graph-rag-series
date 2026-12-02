@@ -1,0 +1,17 @@
+flowchart TB
+  SRC["Sources<br/>documents, tickets, registries"] --> ING["Ingestion<br/>change detection, chunking, access labels"]
+  ING --> EXT["Extraction and validation<br/>Part 5"]
+  EXT --> RES["Entity resolution<br/>Part 6"]
+  RES --> STO["Stores<br/>facts with provenance, vector index, summaries"]
+  ING --> STO
+  USER["User request"] --> API["Serving API<br/>identity, cache by role and version, trace"]
+  API --> ACL["Access service<br/>fail closed"]
+  ACL --> RET["Retrieval<br/>visible graph plus readable chunks, Parts 7 and 8"]
+  STO --> RET
+  RET --> ORC["Orchestration<br/>route, fall back, budget"]
+  ORC --> GEN["Generation with answer contract<br/>Part 9"]
+  GEN --> VER["Mechanical verification"]
+  VER --> API
+  EVA["Evaluation harness<br/>per role, scheduled, Part 10"] -.-> RET
+  EVA -.-> GEN
+  UPD["Update loop<br/>retract and re-add, Part 11"] --> STO

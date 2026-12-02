@@ -1,0 +1,7 @@
+flowchart LR
+  N["Question type"] --> S["Few fixed shapes<br/>counts, owner lookups, paths"]
+  N --> O["Open-ended exploration"]
+  S --> T["Templates<br/>predictable, testable"]
+  O --> L["Generated queries<br/>flexible, need guards and tests"]
+  T --> E["Evaluate on a question set"]
+  L --> E

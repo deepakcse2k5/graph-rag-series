@@ -1,0 +1,8 @@
+flowchart LR
+  T["Source tables<br/>team, component, incident,<br/>customer, incident_impact, release"] --> M["Mapping rules<br/>table to node label,<br/>foreign key to edge type"]
+  M --> V{"Row passes<br/>the rules?"}
+  V -->|no| Q["Quarantine<br/>row + reason"]
+  V -->|yes| U["Upsert by business key<br/>MERGE-style, safe to rerun"]
+  U --> G["Property graph<br/>every edge has a source"]
+  G --> C["Schema checks<br/>(Part 2) on the result"]
+  Q --> R["Review queue"]

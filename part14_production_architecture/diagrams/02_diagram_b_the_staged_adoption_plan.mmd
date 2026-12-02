@@ -1,0 +1,8 @@
+flowchart LR
+  S0["Stage 0<br/>plain RAG and a test set"] --> S1["Stage 1<br/>hybrid retrieval"]
+  S1 --> S2["Stage 2<br/>graph from structured data"]
+  S2 --> S3["Stage 3<br/>text graph, one narrow domain"]
+  S3 --> S4["Stage 4<br/>access control and updates"]
+  S4 --> S5["Stage 5<br/>summaries, only if global questions need them"]
+  S1 -. "gate: does the test set still fail on relationships?" .-> S2
+  S3 -. "gate: beats hybrid beyond the interval" .-> S4

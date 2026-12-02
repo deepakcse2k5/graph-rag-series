@@ -1,0 +1,8 @@
+flowchart LR
+  D["Documents<br/>post-mortems, notes, tickets"] --> C["Chunk"]
+  C --> X["Extract<br/>model call with schema"]
+  X --> V{"Validate<br/>ontology, evidence,<br/>grounding"}
+  V -->|fails| R["Review queue<br/>chunk + reason"]
+  V -->|passes| N["Canonicalise<br/>cause labels, aliases"]
+  N --> L["Upsert by key<br/>(Part 4 loader)"]
+  L --> G["Property graph<br/>edge source = chunk id"]

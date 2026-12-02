@@ -1,0 +1,7 @@
+flowchart TB
+  A["Answer status"] --> B{"Is the evidence<br/>complete?"}
+  B -->|"yes"| C["answered: claims with cites"]
+  B -->|"partly"| D["partial: say what is missing"]
+  B -->|"no"| E["insufficient: name the gap"]
+  C --> X["Never: unknown becomes none"]
+  D --> X
